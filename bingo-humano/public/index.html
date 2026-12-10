@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="siteName" content="Bingo Humano · GM">
+  <meta name="siteDescription" content="Un bingo para conocerse mejor: escaneá el QR del encuentro, encontrá personas que cumplan tus consignas y completá una línea.">
+  <meta property="og:site_name" content="Bingo Humano · GM">
+  <meta property="og:title" content="Bingo Humano · GM">
+  <meta property="og:description" content="Un bingo para conocerse mejor: escaneá el QR del encuentro, encontrá personas que cumplan tus consignas y completá una línea.">
+  <meta name="description" content="Un bingo para conocerse mejor: escaneá el QR del encuentro, encontrá personas que cumplan tus consignas y completá una línea.">
+  <title>Bingo Humano · GM</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="icon-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="3" y="15" width="6" height="6" rx="1"/><path d="M15 15h3v3h3m0-3v1m-6 4v1h3"/></symbol>
+    <symbol id="icon-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m2-15a3 3 0 0 1 0 6m4 9v-2a4 4 0 0 0-3-3.9"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="M12 2c0 6-4 10-10 10 6 0 10 4 10 10 0-6 4-10 10-10-6 0-10-4-10-10Z"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Bingo Humano, inicio"><span class="brand-icon"><svg><use href="#icon-grid"/></svg></span><span>Bingo Humano<span class="brand-dot">.</span></span></a>
+      <a class="header-link" id="helpLink" href="/#como-se-juega"><svg><use href="#icon-info"/></svg> Cómo se juega</a>
+    </div>
+  </header>
+  <main id="content" class="shell"><p class="page-status" role="status">Cargando…</p></main>
+  <footer class="shell footer"><span><strong>GM</strong> <span class="footer-divider">·</span> Bingo Humano</span><span>Un juego para conocernos mejor.</span></footer>
+  <dialog id="dialog"></dialog>
+
+  <template id="home">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> ACTIVIDAD DE INTEGRACIÓN</p>
+        <h1 id="hero-title">Bingo<br><em>Humano<span>.</span></em></h1>
+        <p class="hero-description">Encontrá a alguien que cumpla cada consigna, conversá y marcá tu cartón. ¡Tres en línea y tenés bingo!</p>
+        <button type="button" id="create" class="primary"><svg><use href="#icon-qr"/></svg><span>Crear partida</span><svg class="button-arrow"><use href="#icon-arrow"/></svg></button>
+        <p class="hero-note">Para quien facilita el encuentro. No hace falta registrarse.</p>
+        <p id="createStatus" role="status" hidden></p>
+        <p id="resumeWrap" hidden><a id="resume">Volver a mi partida</a></p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <span class="art-index">01 / EL CARTÓN</span>
+        <svg class="art-spark art-spark-large"><use href="#icon-star"/></svg>
+        <svg class="art-spark art-spark-small"><use href="#icon-star"/></svg>
+        <div class="art-card">
+          <div class="art-card-heading"><span>CARTÓN DE BINGO</span><span>GM</span></div>
+          <div class="art-grid">
+            <span class="art-hit"><svg><use href="#icon-check"/></svg></span><span><svg><use href="#icon-users"/></svg></span><span><i></i></span>
+            <span><i></i></span><span class="art-hit"><svg><use href="#icon-check"/></svg></span><span><svg><use href="#icon-star"/></svg></span>
+            <span><svg><use href="#icon-grid"/></svg></span><span><i></i></span><span class="art-hit"><svg><use href="#icon-check"/></svg></span>
+          </div>
+          <span class="art-line"></span>
+        </div>
+        <span class="art-sticker">¡BINGO!</span>
+        <span class="art-caption">03 EN LÍNEA</span>
+      </div>
+    </section>
+    <section id="como-se-juega" class="how" aria-labelledby="how-title">
+      <h2 id="how-title">Cómo se juega</h2>
+      <div class="steps">
+        <article><span class="step-icon step-lilac"><svg><use href="#icon-qr"/></svg></span><div><span class="step-number">PASO 01</span><h3>Escaneá el QR</h3><p>Abrí el cartón desde tu celular con el QR del encuentro.</p></div></article>
+        <article><span class="step-icon step-yellow"><svg><use href="#icon-users"/></svg></span><div><span class="step-number">PASO 02</span><h3>Conocé a alguien</h3><p>Encontrá a una persona que cumpla la consigna y conversen.</p></div></article>
+        <article><span class="step-icon step-green"><svg><use href="#icon-check"/></svg></span><div><span class="step-number">PASO 03</span><h3>Completá una línea</h3><p>Marcá tres casillas en fila, columna o diagonal. ¡Bingo!</p></div></article>
+      </div>
+    </section>
+  </template>
+
+  <template id="player">
+    <section class="game-panel">
+      <p class="eyebrow"><span></span> TU PARTIDA</p>
+      <h1>Tu cartón<span class="brand-dot">.</span></h1>
+      <p class="intro">Encontrá a alguien que cumpla cada consigna. Conversen y después marcá la casilla. Completá una fila, columna o diagonal.</p>
+      <p id="progress" class="progress" role="status"></p>
+      <div id="board" class="board"></div>
+    </section>
+  </template>
+
+  <template id="host">
+    <section class="host-panel">
+      <p class="eyebrow"><span></span> FACILITACIÓN</p>
+      <h1>Tu partida<span class="brand-dot">.</span></h1>
+      <nav aria-label="Proyección">
+        <button type="button" id="invite" aria-pressed="true">Mostrar QR</button><button type="button" id="gallery" aria-pressed="false">Mostrar mural</button>
+        <button type="button" id="pause" hidden>Pausar mural</button><button type="button" id="reset" class="secondary">Cerrar partida</button>
+      </nav>
+      <p role="status" id="connection" hidden></p>
+      <section id="entry" class="entry">
+        <div class="entry-copy">
+          <h2>Escaneá para jugar</h2>
+          <p>Proyectá este código para que cada persona reciba su cartón. También podés compartir el enlace.</p>
+          <a id="joinLink"></a>
+          <div class="actions">
+            <button type="button" id="copy" class="primary">Copiar enlace</button>
+            <a id="downloadQr" class="download" download="bingo-humano-qr.svg" hidden>Descargar QR</a>
+          </div>
+          <p id="copyStatus" role="status"></p>
+          <p class="private-note">Guardá esta página de facilitación para volver. Compartí solo el QR o el enlace para jugar.</p>
+        </div>
+        <div class="entry-qr"><img id="qr" alt="Código QR para abrir la partida" hidden><p id="qrStatus" role="status">Preparando el QR…</p></div>
+      </section>
+      <section id="wall" class="wall" hidden>
+        <h2>Mural de fotos</h2>
+        <p id="empty">Las fotos compartidas aparecerán acá.</p>
+        <div id="photos" class="photos"></div>
+      </section>
+    </section>
+  </template>
+</body>
+</html>
